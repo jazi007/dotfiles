@@ -40,14 +40,14 @@
 
       difftool = {
         prompt = false;
-        nvim.cmd = ''nvim -d "$LOCAL" "$REMOTE"'';
+        nvim.cmd = ''nvim -u NONE -d "$LOCAL" "$REMOTE"'';
       };
 
       merge.tool = "nvim";
 
       mergetool = {
         prompt = false;
-        nvim.cmd = "nvim -d $LOCAL $REMOTE $MERGED -c '$wincmd w' -c 'wincmd J'";
+        nvim.cmd = "nvim -u NONE -d $LOCAL $REMOTE $MERGED -c '$wincmd w' -c 'wincmd J'";
       };
 
       # Use delta as pager for diffs

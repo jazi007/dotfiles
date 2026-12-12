@@ -9,9 +9,15 @@
   programs.nushell = {
     enable = true;
 
-    # Live symlinks to repo files — edit in place, no rebuild needed.
-    configFile.source = config.lib.file.mkOutOfStoreSymlink "${flakeDir}/nushell/config.nu";
-    envFile.source = config.lib.file.mkOutOfStoreSymlink "${flakeDir}/nushell/env.nu";
+    # `configFile.source` / `envFile.source` do NOT symlink: home-manager's
+    # nushell module runs `builtins.readFile` on them at eval time and inlines
+    # the text into the generated config.nu/env.nu, so mkOutOfStoreSymlink there
+    # still produces a frozen store copy. Emit a one-line `source` instead —
+    # the repo file is loaded at runtime (edits apply without a rebuild) and
+    # home-manager's integrations (zoxide, starship, fzf, direnv, aliases) are
+    # still appended after it, exactly as before.
+    configFile.text = "source ${flakeDir}/nushell/config.nu";
+    envFile.text = "source ${flakeDir}/nushell/env.nu";
   };
 
   # aliases.nu is sourced from config.nu; symlink it alongside the main files.

@@ -75,9 +75,13 @@
       "--border"
       "--reverse"
     ];
-    fileWidgetCommand = "fd --type f --hidden --follow --exclude .git";
-    fileWidgetOptions = [ "--preview 'bat --color=always {}'" ];
-    changeDirWidgetCommand = "fd --type d --hidden --follow --exclude .git";
+    # Nested attrs: home-manager renamed fileWidgetCommand/Options and
+    # changeDirWidgetCommand to the widget submodules below.
+    fileWidget = {
+      command = "fd --type f --hidden --follow --exclude .git";
+      options = [ "--preview 'bat --color=always {}'" ];
+    };
+    changeDirWidget.command = "fd --type d --hidden --follow --exclude .git";
   };
 
   # ── zoxide (smart cd) ────────────────────────────────────────────────────────
